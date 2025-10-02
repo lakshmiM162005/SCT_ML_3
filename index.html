@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cats vs Dogs Classifier</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px #ff7e5f;
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+        form {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        input[type="file"] {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        input[type="submit"] {
+            background-color: #ff7e5f;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #feb47b;
+        }
+        .result {
+            margin-top: 30px;
+            color: #fff;
+            text-shadow: 2px 2px #ff6f61;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cats vs Dogs Classifier</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    <!-- Result appears only if passed from Flask -->
+    <div class="result">
+        {{ result|default('') }}
+    </div>
+</body>
+</html>
